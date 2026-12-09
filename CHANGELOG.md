@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- FCC fee accounting on Flare from reward epoch 457, with `FlareTeeManager`
+  `0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806` and `Fdc2Hub` `0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63`. The
+  fees are redirected to `FCC_FEES_ADDRESS` (`0x2168DB7275C49Af8dBEb11c1298d9e3C0e2a3041`), as on Songbird.
+  See `docs/migrations/FCC-fee-accounting.md`.
+
 ## [1.2.1] - 2026-10-22
 
 ### Security

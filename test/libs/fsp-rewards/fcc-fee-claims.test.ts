@@ -129,13 +129,13 @@ describe(`FCC constants (${getTestFile(__filename)})`, () => {
     });
   }
 
-  // Flare gets a far-future activation epoch rather than a sentinel, so isFccActive needs no special case.
-  it("has the FCC fees address ready on Flare but keeps FCC far from active there", () => {
+  it("uses the FCC fees address and activates at reward epoch 457 on Flare", () => {
     const constants = freshConstants("flare");
     expect(constants.FCC_FEES_ADDRESS).to.eq(FCC_FEES_ADDRESS_FLARE);
-    expect(constants.FCC_ACTIVATION_REWARD_EPOCH()).to.eq(constants.FCC_FAR_FUTURE_REWARD_EPOCH);
-    expect(constants.isFccActive(419)).to.eq(false);
-    expect(constants.isFccActive(100000)).to.eq(false);
+    expect(constants.FCC_ACTIVATION_REWARD_EPOCH()).to.eq(457);
+    expect(constants.isFccActive(456)).to.eq(false);
+    expect(constants.isFccActive(457)).to.eq(true);
+    expect(constants.isFccActive(458)).to.eq(true);
   });
 
   it("keeps FCC inactive on local-test", () => {
@@ -210,23 +210,18 @@ describe(`FCC contract configuration (${getTestFile(__filename)})`, () => {
     }
   });
 
-  it("uses the deployed FCC addresses on Coston, Coston2 and Songbird", () => {
+  it("uses the deployed FCC addresses on Coston, Coston2, Songbird and Flare", () => {
     const expected: Record<string, [string, string]> = {
       coston: ["0xc4885998f5D792ed88C5Af7a3AaCBe333f017658", "0x064C7B68B0e2BC87e7bE34e89741485Fcb48FA2F"],
       coston2: ["0x1a9C4A0f9D76c0b1D91d22E24E573a9b377618aE", "0x04dd3Ba33aC798d400bEc42A26F82f9812A421dc"],
       songbird: ["0x5C2dE0DeFC3FDBbF8e12c12bD0b1629Ed37DC767", "0x4234a8f5D255d91d56df53d0cc78c0Cc2B67ACD8"],
+      flare: ["0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806", "0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63"],
     };
     for (const [network, [tee, hub]] of Object.entries(expected)) {
       const { CONTRACTS } = freshContracts(network);
       expect(CONTRACTS.FlareTeeManager.address, network).to.eq(tee);
       expect(CONTRACTS.Fdc2Hub.address, network).to.eq(hub);
     }
-  });
-
-  it("still has placeholder FCC addresses on Flare, where the activation epoch keeps them unused", () => {
-    const { CONTRACTS, ZERO_ADDRESS } = freshContracts("flare");
-    expect(CONTRACTS.FlareTeeManager.address).to.eq(ZERO_ADDRESS);
-    expect(CONTRACTS.Fdc2Hub.address).to.eq(ZERO_ADDRESS);
   });
 });
 
