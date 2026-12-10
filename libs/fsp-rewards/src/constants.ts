@@ -414,10 +414,9 @@ const fccActivationRewardEpoch = (): number => {
       return 5877;
     case "coston2":
       return 5877;
-    // FCC accounting is gated off on these networks purely by the activation epoch. Lower it to the epoch from
-    // which the fees should be accounted for, together with the addresses in libs/contracts/src/constants.ts.
     case "flare":
-      return FCC_FAR_FUTURE_REWARD_EPOCH;
+      return 457;
+    // FCC accounting is gated off here purely by the activation epoch.
     case "local-test":
       return FCC_FAR_FUTURE_REWARD_EPOCH;
     default:

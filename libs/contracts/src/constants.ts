@@ -92,10 +92,8 @@ export const FLARE_CONTRACTS: NetworkContractAddresses = {
     address: "0xd648e8ACA486Ce876D641A0F53ED1F2E9eF4885D",
   },
   FdcHub: { name: "FdcHub", address: "0xc25c749DC27Efb1864Cb3DADa8845B7687eB2d44" },
-  // FCC accounting on Flare is gated off by FCC_ACTIVATION_REWARD_EPOCH, so these addresses are not read yet.
-  // Fill both in together with lowering that activation epoch.
-  FlareTeeManager: { name: "FlareTeeManager", address: ZERO_ADDRESS },
-  Fdc2Hub: { name: "Fdc2Hub", address: ZERO_ADDRESS },
+  FlareTeeManager: { name: "FlareTeeManager", address: "0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806" },
+  Fdc2Hub: { name: "Fdc2Hub", address: "0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63" },
 };
 
 export type networks = "local-test" | "from-env" | "coston2" | "coston" | "songbird" | "flare";

@@ -4,8 +4,7 @@ This document records how the fees of the Flare Confidential Compute (FCC) contr
 reward calculation.
 
 > **Status:** implemented, gated by `FCC_ACTIVATION_REWARD_EPOCH` alone. Active on Songbird from reward epoch
-> **419**, and on Coston and Coston2 from reward epoch **5877**. On Flare the activation epoch is
-> `FCC_FAR_FUTURE_REWARD_EPOCH`, so FCC fees are not accounted for there yet.
+> **419**, on Flare from reward epoch **457**, and on Coston and Coston2 from reward epoch **5877**.
 
 ## 1. Where the funds come from
 
@@ -16,7 +15,7 @@ Two contracts were added by the `tee_deploy` branch of `flare-smart-contracts-v2
 | Songbird | `0x5C2dE0DeFC3FDBbF8e12c12bD0b1629Ed37DC767` | `0x4234a8f5D255d91d56df53d0cc78c0Cc2B67ACD8` | 419 | 419 |
 | Coston | `0xc4885998f5D792ed88C5Af7a3AaCBe333f017658` | `0x064C7B68B0e2BC87e7bE34e89741485Fcb48FA2F` | 5730 | 5877 |
 | Coston2 | `0x1a9C4A0f9D76c0b1D91d22E24E573a9b377618aE` | `0x04dd3Ba33aC798d400bEc42A26F82f9812A421dc` | 5826 | 5877 |
-| Flare | placeholder | placeholder | — | `FCC_FAR_FUTURE_REWARD_EPOCH` |
+| Flare | `0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806` | `0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63` | — | 457 |
 
 On Coston and Coston2 the activation epoch is **later than the deployment epoch**: fees paid between the two were
 credited to `RewardManager` but are claimed by no epoch (~5.7 C2FLR on Coston2, nothing on Coston). That is
@@ -26,8 +25,8 @@ configured that way: deployed and activated in 419.
 
 Both contracts are declared for **every** network in `NetworkContractAddresses`, non-optional. The code assumes they
 exist everywhere and reads their events as soon as the reward epoch reaches the activation epoch; there is no
-"contract missing" branch anywhere. Flare is not an exception in the code — only in its configuration, where the
-activation epoch is far enough out that the events are never read and the addresses are still placeholders.
+"contract missing" branch anywhere. A network without FCC is gated off only in its configuration, with
+`FCC_FAR_FUTURE_REWARD_EPOCH` as the activation epoch, so the events are never read (currently `local-test`).
 
 `from-env` is a local/unit-test harness, not a production network configuration. Its FCC activation, addresses,
 beneficiary and RPC defaults are intentionally suitable only for controlled local tests; production deployments
@@ -89,7 +88,7 @@ so that every wei credited to `RewardManager` is covered by a claim.
 | Area | File | Behaviour |
 |---|---|---|
 | ABIs | `abi/FlareTeeManager.json`, `abi/Fdc2Hub.json` | Contract artifacts, copied as-is like every other ABI in `abi/`. See §4 for the diamond caveat. |
-| Contracts | `libs/contracts/src/constants.ts`, `definitions.ts` | Addresses for every network, non-optional; `ZERO_ADDRESS` as the placeholder on Flare |
+| Contracts | `libs/contracts/src/constants.ts`, `definitions.ts` | Addresses for every network, non-optional |
 | Constants | `libs/fsp-rewards/src/constants.ts` | `FCC_FEES_ADDRESS` (Songbird `0x3390E1aDf46568cCC95c3571424937b042094ac2`, Flare `0x2168DB7275C49Af8dBEb11c1298d9e3C0e2a3041`, test networks `0x…dEaD`), `FCC_ACTIVATION_REWARD_EPOCH`, `FCC_FAR_FUTURE_REWARD_EPOCH`, `isFccActive` |
 | Events | `libs/contracts/src/events/TeeInstructionsSent.ts`, `Fdc2AttestationRequested.ts` | Decoding |
 | Indexing | `libs/fsp-rewards/src/IndexerClientForRewarding.ts` | `getTeeInstructionsSentEvents`, `getFdc2AttestationRequestedEvents`, bucketed per voting round |
